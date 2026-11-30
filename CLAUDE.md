@@ -21,7 +21,7 @@ Không có build step, không dependency. Mở `index.html` là chạy (riêng t
 - Kiểm tra nhanh: `node -e "const vm=require('vm');const c={};vm.createContext(c);vm.runInContext(require('fs').readFileSync('data.js','utf8')+';this.Q=QUIZ',c);c.Q.forEach(q=>{if(q.o.length!==4||q.a<0||q.a>3)console.log('BAD',q.q)});console.log(c.Q.length,'questions OK')"`
 
 ## Thi thử
-Chế độ ngẫu nhiên: 40 câu theo `DIST={1:6,2:14,3:9,4:6,5:5}` trong `index.html` (theo trọng số phút giảng dạy của syllabus). Chế độ đề cố định: `EXAMS` (nạp từ PDF, xem `exams.js`). Chấm theo điểm (`pts`, mặc định 1), đạt ≥ 65%; kết quả lưu `S.exams[]` kèm `exam` (0 = ngẫu nhiên). Câu của đề cố định không ghi vào `S.stats` (không vào tab Câu sai).
+Chế độ ngẫu nhiên: 40 câu theo `DIST={1:6,2:14,3:9,4:6,5:5}` trong `index.html` (theo trọng số phút giảng dạy của syllabus). Chế độ **Đề luyện tập** dựng sẵn: `BUILTIN` (3 đề × 40 câu theo `DIST`, lấy xoay vòng từ `QUIZ`, thứ tự câu cố định theo seed, 1 điểm/câu, có ghi `S.stats`). Chế độ đề cố định: `EXAMS` (nạp từ PDF, xem `exams.js`). Chấm theo điểm (`pts`, mặc định 1), đạt ≥ 65%; kết quả lưu `S.exams[]` kèm `exam` (0 = ngẫu nhiên). Câu của đề cố định không ghi vào `S.stats` (không vào tab Câu sai).
 
 ## Deploy
 GitHub Pages: push lên repo public, Settings → Pages → branch `main`, folder `/ (root)`. Có `.nojekyll`.
